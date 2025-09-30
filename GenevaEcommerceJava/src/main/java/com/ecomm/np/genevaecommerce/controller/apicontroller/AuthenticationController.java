@@ -1,4 +1,4 @@
-package com.ecomm.np.genevaecommerce.controller;
+package com.ecomm.np.genevaecommerce.controller.apicontroller;
 
 import com.ecomm.np.genevaecommerce.model.dto.*;
 import com.ecomm.np.genevaecommerce.security.CustomUser;

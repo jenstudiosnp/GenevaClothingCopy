@@ -1,4 +1,4 @@
-package com.ecomm.np.genevaecommerce.controller;
+package com.ecomm.np.genevaecommerce.controller.apicontroller;
 
 import com.ecomm.np.genevaecommerce.extra.components.QRComponent;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/share/qr")
+@RequestMapping("/share")
 public class ShareController {
 
     private final QRComponent qrComponent;
@@ -20,7 +20,7 @@ public class ShareController {
         this.qrComponent = qrComponent;
     }
 
-    @GetMapping
+    @GetMapping("/qr")
     public ResponseEntity<byte[]> sendQR(){
         try{
             byte[] qrArray = qrComponent.getQrByteArray();

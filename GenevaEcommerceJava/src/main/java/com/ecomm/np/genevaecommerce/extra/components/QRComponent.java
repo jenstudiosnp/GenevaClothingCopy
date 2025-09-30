@@ -18,7 +18,7 @@ public class QRComponent {
         }catch (Exception ex){
             localIp="localhost";
         }
-        String url = "http://" + localIp + ":5500";
+        String url = "http://" + localIp + "/";
         try {
             qrByteArray = UrlQrCode.generateQRCodeImage(url, 400, 400);
         }catch (Exception except){

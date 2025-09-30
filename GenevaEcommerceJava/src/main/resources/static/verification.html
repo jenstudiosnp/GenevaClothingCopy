@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Verification</title>
+    <!-- CSS Links -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="css/vendor.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #f8f9fa;
+        min-height: 100vh;
+        padding: 0;
+        margin: 0;
+      }
+
+      .verification-container {
+        width: 100%;
+        max-width: 380px;
+        margin: 5rem auto;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Tablet and up */
+      @media (min-width: 576px) {
+        .verification-container {
+          max-width: 420px;
+          margin: 2rem auto;
+          padding: 2rem;
+        }
+      }
+
+      /* Desktop */
+      @media (min-width: 768px) {
+        .verification-container {
+          max-width: 500px;
+          margin: 3rem auto;
+          padding: 2.5rem;
+        }
+      }
+
+      .verification-heading {
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      @media (min-width: 576px) {
+        .verification-heading {
+          margin-bottom: 1.5rem;
+          font-size: 1.75rem;
+        }
+      }
+
+      .email-display {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #007bff;
+        margin-bottom: 1.5rem;
+        font-size: 0.85rem;
+        word-break: break-word;
+      }
+
+      @media (min-width: 576px) {
+        .email-display {
+          padding: 1.25rem;
+          margin-bottom: 2rem;
+          font-size: 0.95rem;
+        }
+      }
+
+      .verification-input {
+        font-size: 1rem;
+        text-align: center;
+        letter-spacing: 0.2rem;
+        font-family: 'Courier New', monospace;
+        height: 48px;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      @media (min-width: 576px) {
+        .verification-input {
+          font-size: 1.2rem;
+          letter-spacing: 0.3rem;
+          height: 56px;
+        }
+      }
+
+      .verification-input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        outline: none;
+      }
+
+      .verification-input.is-valid {
+        border-color: #28a745;
+        background-color: rgba(40, 167, 69, 0.05);
+      }
+
+      .verification-input.is-invalid {
+        border-color: #dc3545;
+        background-color: rgba(220, 53, 69, 0.05);
+      }
+
+      .btn {
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        min-height: 44px;
+        /* Minimum touch target for mobile */
+      }
+
+      .btn-primary {
+        height: 48px;
+        font-size: 0.95rem;
+      }
+
+      @media (min-width: 576px) {
+        .btn-primary {
+          height: 56px;
+          font-size: 1.1rem;
+        }
+      }
+
+      .btn-outline-secondary {
+        height: 42px;
+        font-size: 0.85rem;
+      }
+
+      @media (min-width: 576px) {
+        .btn-outline-secondary {
+          height: 48px;
+          font-size: 0.95rem;
+        }
+      }
+
+      .spinner-border-sm {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      .is-loading {
+        pointer-events: none;
+        opacity: 0.6;
+      }
+
+      .resend-section {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #dee2e6;
+        text-align: center;
+      }
+
+      @media (min-width: 576px) {
+        .resend-section {
+          margin-top: 2rem;
+          padding-top: 2rem;
+        }
+      }
+
+      .countdown {
+        font-weight: 500;
+        color: #6c757d;
+        font-size: 0.8rem;
+      }
+
+      @media (min-width: 576px) {
+        .countdown {
+          font-size: 0.875rem;
+        }
+      }
+
+      .icon-container {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+
+      @media (min-width: 576px) {
+        .icon-container {
+          margin-bottom: 2rem;
+        }
+      }
+
+      .verification-icon {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+      }
+
+      @media (min-width: 576px) {
+        .verification-icon {
+          width: 64px;
+          height: 64px;
+          font-size: 1.5rem;
+        }
+      }
+
+      /* Alert improvements for mobile */
+      .alert {
+        border-radius: 8px;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 576px) {
+        .alert {
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Form validation */
+      .invalid-feedback {
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+      }
+
+      .form-text {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-top: 0.5rem;
+      }
+
+      @media (min-width: 576px) {
+        .invalid-feedback {
+          font-size: 0.875rem;
+        }
+
+        .form-text {
+          font-size: 0.8rem;
+        }
+      }
+
+      /* Back link */
+      .back-link {
+        color: #6c757d;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: color 0.3s ease;
+      }
+
+      .back-link:hover {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      @media (min-width: 576px) {
+        .back-link {
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Touch targets for mobile accessibility */
+      @media (max-width: 575px) {
+
+        .btn,
+        .form-control {
+          min-height: 44px;
+        }
+
+        .btn-close {
+          padding: 0.75rem;
+        }
+      }
+
+      /* Prevent zoom on iOS double tap */
+      .no-zoom {
+        touch-action: manipulation;
+      }
+
+      /* Loading state improvements */
+      .btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      /* Success animation */
+      @keyframes successPulse {
+        0% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.05);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .success-feedback {
+        animation: successPulse 0.6s ease-out;
+      }
+
+      /* Container padding for very small screens */
+      @media (max-width: 375px) {
+        .verification-container {
+          margin: 0.5rem;
+          padding: 1.25rem;
+        }
+      }
+
+      /* Landscape mobile adjustments */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .verification-container {
+          margin: 0.5rem auto;
+          padding: 1rem;
+        }
+
+        .icon-container {
+          margin-bottom: 1rem;
+        }
+
+        .verification-heading {
+          font-size: 1.25rem;
+          margin-bottom: 0.75rem;
+        }
+      }
+
+      /* Loading overlay */
+      .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        flex-direction: column;
+      }
+
+      .loading-text {
+        margin-top: 1rem;
+        font-size: 1rem;
+        color: #6c757d;
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <div class="loading-text">Checking authentication...</div>
+    </div>
+    <main id="mainContent" style="display: none;">
+      <!-- Alert Container -->
+      <div id="alertContainer" class="container" style="max-width: 500px; padding: 1rem;"></div>
+      <div class="verification-container">
+        <!-- Icon -->
+        <div class="icon-container">
+          <div class="verification-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+          </div>
+        </div>
+        <h2 class="text-center verification-heading">Email Verification</h2>
+        <!-- Email Display -->
+        <div id="emailDisplay" class="email-display">
+          <div class="d-flex justify-content-center">
+            <div class="spinner-border spinner-border-sm me-2" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <span>Loading verification details...</span>
+          </div>
+        </div>
+        <!-- Verification Form -->
+        <form id="verificationForm" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label for="verificationCode" class="form-label fw-bold">Verification Code</label>
+            <input type="text" class="form-control form-control-lg verification-input no-zoom" id="verificationCode" name="verificationCode" placeholder="000000" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" aria-describedby="codeHelp" />
+            <div class="invalid-feedback"> Please enter a valid 6-digit verification code. </div>
+            <div id="codeHelp" class="form-text"> Enter the 6-digit code sent to your email address. </div>
+          </div>
+          <button type="submit" id="verifyBtn" class="btn btn-primary btn-lg w-100 mb-3">
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span class="btn-text">Verify Email</span>
+          </button>
+        </form>
+        <!-- Resend Section -->
+        <div class="resend-section">
+          <p class="text-muted mb-2 small">Didn't receive the code?</p>
+          <button id="resendBtn" class="btn btn-outline-secondary" disabled>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span class="btn-text">Resend Code</span>
+            <span class="countdown"></span>
+          </button>
+        </div>
+        <!-- Back to Signup -->
+        <div class="text-center mt-3">
+          <a href="signup.html" class="back-link">← Back to Sign Up</a>
+        </div>
+      </div>
+    </main>
+    <!-- JS Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/SmoothScroll.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="js/script.min.js"></script>
+    <script src="js/verify.js"></script>
+  </body>
+</html>

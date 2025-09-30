@@ -1,4 +1,4 @@
-package com.ecomm.np.genevaecommerce.controller;
+package com.ecomm.np.genevaecommerce.controller.apicontroller;
 
 import com.ecomm.np.genevaecommerce.service.infrastructure.EncryptionService;
 import com.ecomm.np.genevaecommerce.service.infrastructure.impl.EncryptionServiceImpl;

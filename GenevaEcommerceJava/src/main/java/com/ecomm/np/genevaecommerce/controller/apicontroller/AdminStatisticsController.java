@@ -1,4 +1,4 @@
-package com.ecomm.np.genevaecommerce.controller;
+package com.ecomm.np.genevaecommerce.controller.apicontroller;
 
 import com.ecomm.np.genevaecommerce.service.admin.AdminStatisticsService;
 import com.ecomm.np.genevaecommerce.service.admin.impl.AdminStatisticsServiceServiceImpl;

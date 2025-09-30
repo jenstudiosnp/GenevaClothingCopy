@@ -47,7 +47,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "share/qr",
+                                "/",
+                                "share/*",
                                 "api/v1/get/order",
                                 "/oauth2/**",
                                 "/oauth2/authorization/google",
@@ -63,7 +64,10 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/api/v1/items",
                                 "/swagger-ui/**",
-                                "/v3/api-docs/**"
+                                "/v3/api-docs/**",
+                                "/images/*",
+                                "/js/*",
+                                "/*"
                         ).permitAll()
                         .anyRequest().authenticated()
                 ).cors(Customizer.withDefaults())
@@ -107,6 +111,7 @@ public class SecurityConfig {
         config.setAllowedOriginPatterns(List.of("http://*.local",
                 "http://localhost:5500",
                 "http://127.0.0.1:5500",
+                "http://" + currentAddress + ":8080",
                 "http://" + currentAddress + ":5500",
                 "https://genevaclothingnepal.vercel.app"));
 
