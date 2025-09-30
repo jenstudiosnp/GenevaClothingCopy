@@ -81,6 +81,7 @@ public class SecurityConfig {
                 .successHandler(customOAuth2SuccessHandler)).
                 addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
+
         return http.build();
     }
 
